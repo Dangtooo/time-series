@@ -10,7 +10,7 @@ Follow these steps to set up the environment and run the analysis.
 
 ### 1. Clone the Repository
 ```bash
-git clone <your-repository-link>
+git clone https://github.com/Dangtooo/time-series.git
 cd <your-project-folder>
 ```
 ### 2. Download the Dataset
