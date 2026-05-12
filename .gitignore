@@ -1,8 +1,13 @@
-dataset/
-data/*
-!data/.gitkeep
-*.csv
+# Dataset files - ignore contents but keep folder structure
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
 *.pyc
 __pycache__/
 .ipynb_checkpoints/
+
+# OS
 .DS_Store
