@@ -11,22 +11,24 @@ def download_and_extract():
     raw_dir = os.path.join(base_dir, 'data', 'raw')
     os.makedirs(raw_dir, exist_ok=True)
     
+    processed_dir = os.path.join(base_dir, 'data', 'processed')
+    os.makedirs(processed_dir, exist_ok=True)
+
     url = "https://archive.ics.uci.edu/static/public/204/pems+sf.zip"
     zip_path = os.path.join(raw_dir, "pems_sf.zip")
     
     print(f"Bắt đầu tải PEMS-SF dataset từ: {url}")
     print(f"Lưu tạm tại: {zip_path}")
+    print("Đang kết nối tới server (sử dụng curl để tải)...")
     
-    # Hàm hiển thị tiến trình tải (progress bar đơn giản)
-    def show_progress(block_num, block_size, total_size):
-        downloaded = block_num * block_size
-        if total_size > 0:
-            percent = downloaded * 100 / total_size
-            print(f"\rTiến độ tải: {percent:.1f}%", end="")
-            
+    import subprocess
     try:
-        urllib.request.urlretrieve(url, zip_path, reporthook=show_progress)
+        # Sử dụng curl để tải, có tuỳ chọn -L để theo dõi redirect và hiển thị thanh tiến trình
+        subprocess.run(["curl", "-L", "-o", zip_path, url], check=True)
         print("\n✅ Tải file thành công!")
+    except subprocess.CalledProcessError as e:
+        print(f"\n❌ Lỗi khi tải file qua curl: {e}")
+        return
     except Exception as e:
         print(f"\n❌ Lỗi khi tải file: {e}")
         return

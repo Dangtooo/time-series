@@ -1,10 +1,10 @@
-# 🚦 PEMS Traffic Occupancy Classification
+# PEMS Traffic Occupancy Classification
 
-This project focuses on classifying traffic occupancy patterns into specific days of the week (Monday-Sunday) using the PEMS dataset. The pipeline includes data preprocessing, advanced feature engineering (time-slot statistics, FFT), dimensionality reduction (PCA), and machine learning benchmarking (Random Forest, SVM, XGBoost).
+This project focuses on classifying traffic occupancy patterns into specific days of the week (Monday-Sunday) using the PEMS dataset. The pipeline includes data preprocessing, advanced feature engineering (time-slot statistics, FFT), dimensionality reduction (PCA), traditional machine learning benchmarking (Random Forest, SVM, XGBoost), and deep learning modeling (MLP, TabTransformer, ResNet/Informer).
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 Follow these steps to set up the environment and run the analysis.
 
@@ -20,32 +20,52 @@ Install the required dependencies using `pip`:
 pip install -r requirements.txt
 ```
 
-### 3. Download the Dataset
-- Download the dataset from the UCI Machine Learning Repository: [PEMS-SF Dataset](https://archive.ics.uci.edu/dataset/204/pems+sf)
-- Create a folder named `dataset` in the root directory.
-- Extract all downloaded files into the `dataset/` folder.
-
-Your structure should look like this:
+### 3. Project Structure
 ```bash
 .
-├── dataset/                    # Raw data from UCI
-│   ├── PEMS_train
-│   ├── PEMS_test
-│   ├── PEMS_trainlabels
-│   └── ... 
+├── data/
+│   ├── raw/                    # Raw data downloaded from UCI
+│   └── processed/              # Processed data and engineered features
+├── models/                     # Deep learning models
+│   ├── MLP.py                  # Baseline Multi-Layer Perceptron
+│   ├── tabtransformer.py       # TabTransformer model for tabular data
+│   └── resnet.py               # Time series models using tsai/fastai (ResNet, Informer)
 ├── notebooks/                  # Jupyter notebooks for the analysis pipeline
 │   ├── preprocessing_and_eda.ipynb
 │   ├── feature_engineering.ipynb
 │   └── modeling.ipynb
+├── src/
+│   └── download_data.py        # Script to download and extract dataset
 ├── requirements.txt
 └── README.md
 ```
 
-### 4. Run the Pipeline
-The project is divided into three modular notebooks. Run them in the following order:
+### 4. Running the Pipeline
 
-1. **`notebooks/preprocessing_and_eda.ipynb`**: Cleans the raw `.txt` files, saves them as CSVs in the `data/` folder, and visualizes data distributions, daily occupancy profiles, heatmaps, and low-pass filtering.
-2. **`notebooks/feature_engineering.ipynb`**: Processes the cleaned data to extract meaningful features, including PCA components, temporal statistics across specific time slots (e.g., AM/PM peaks), and frequency-domain features using Fast Fourier Transform (FFT).
-3. **`notebooks/modeling.ipynb`**: Trains and evaluates machine learning models (Random Forest, SVM, XGBoost) on the engineered features. It outputs performance metrics, confusion matrices, and ROC curves.
+To reproduce the analysis and train the models, please execute the files in the following exact order:
 
-**Note**: Intermediate processed data and features will be automatically saved to a `data/` directory generated during the execution of the notebooks.
+#### Step 1: Download the Data
+Run the download script to automatically fetch the dataset from the UCI repository, extract it into the `data/raw/` directory, and initialize the `data/processed/` folder.
+```bash
+python3 src/download_data.py
+```
+
+#### Step 2: Preprocessing and EDA
+Open and run **`notebooks/preprocessing_and_eda.ipynb`**.
+- **What it does:** Cleans the raw `.txt` files, visualizes data distributions, daily occupancy profiles, heatmaps, and low-pass filtering. Outputs cleaned data into the `data/processed/` folder.
+
+#### Step 3: Feature Engineering
+Open and run **`notebooks/feature_engineering.ipynb`**.
+- **What it does:** Processes the cleaned data to extract meaningful features, including PCA components, temporal statistics across specific time slots (e.g., AM/PM peaks), and frequency-domain features using Fast Fourier Transform (FFT). Saves engineered features for modeling.
+
+#### Step 4: Traditional Machine Learning Models
+Open and run **`notebooks/modeling.ipynb`**.
+- **What it does:** Trains and evaluates traditional machine learning models (Random Forest, SVM, XGBoost) on the engineered features. Outputs performance metrics, confusion matrices, and ROC curves.
+
+#### Step 5: Deep Learning Models (Optional / Advanced)
+Once the features are processed, you can train and compare various deep learning architectures using the scripts in the `models/` directory:
+- **MLP Baseline:** `python3 models/MLP.py`
+- **TabTransformer:** `python3 models/tabtransformer.py`
+- **Time Series Models (ResNet/Informer):** `python3 models/resnet.py`
+
+---
