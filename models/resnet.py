@@ -12,8 +12,8 @@ import matplotlib.pyplot as plt
 
 
 # ---- 1. Load data ----
-X_train = pd.read_csv("../data/processed/X_train_feat.csv").values
-X_test  = pd.read_csv("../data/processed/X_test_feat.csv").values
+X_train = pd.read_csv("../data/processed/X_train_144.csv").values
+X_test  = pd.read_csv("../data/processed/X_test_144.csv").values
 
 # Labels
 def load_labels(path):
